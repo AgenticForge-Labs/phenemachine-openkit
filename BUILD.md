@@ -13,7 +13,7 @@ Two ten-shelf racks and one USB imaging station on a four-tile floor, for round 
 | Rack foot | base down (`96 × 96 × 5 mm` 4-post flange), collar walls and `18 mm` gussets up | see [PARTS.md](PARTS.md) |
 | Imager base (`112 × 193 × 45 mm`) | plate down, collar and fence up | see [PARTS.md](PARTS.md) |
 | Imager light platform (`106 × 106 × 146.5 mm`) | upright, top ring up | see [PARTS.md](PARTS.md) |
-| Imager camera gantry | upside down (the `z = 175` roof face on the bed) | see [PARTS.md](PARTS.md) |
+| Imager camera gantry | upside down (the `z = 192` roof face on the bed, with removable support under the recessed camera seat) | see [PARTS.md](PARTS.md) |
 | Rack rail | not printed: purchased aluminium 20 × 40 profile | — |
 | Keyed dock | tines up, keys vertical | see [PARTS.md](PARTS.md) |
 | Top cap | upside down (top face on bed) | see [PARTS.md](PARTS.md) |
@@ -23,8 +23,8 @@ Estimated print masses are in [PARTS.md](PARTS.md). Slice the floor tile first a
 
 **Rails:** all three rails are bought, not printed: TNUTZ EXM-2040 20 × 40
 aluminium extrusion [EX-TNUTZ], two cut to 370.0 mm for the racks and one cut to
-344.5 mm for the imager spine, with TNUTZ ST-020-M5 T-nuts throughout. One
-1,085 mm length (2 × 370 + 344.5 plus saw kerf) covers a kit. The 320 mm printed
+361.5 mm for the imager spine, with TNUTZ ST-020-M5 T-nuts throughout. One
+1,110 mm length (2 × 370 + 361.5 plus saw kerf) covers a kit. The 320 mm printed
 rail export is a fit coupon for checking the shelf keys and T-nuts, not a rail.
 The shelf keys and T-nut bays follow the printed copy of this profile, not a
 measured extrusion: fit one shelf and one T-nut on the real rail first.
@@ -85,8 +85,8 @@ measured extrusion: fit one shelf and one T-nut on the real rail first.
 5. **Imager.** With the base nuts tight, drop the imager spine into the `imager_base` collar and
    clamp it with four M5 T-nuts as in step 3. Slide the imaging dock to the
    `177.5 mm` level and bolt it with two front M5 × 8 mm button-head + T-nuts, then
-   slip the camera gantry sleeve over the spine top, bolt it to the two front T-nuts, and plug in
-   the USB camera.
+   slip the camera gantry sleeve over the spine top and bolt it to the two front T-nuts.
+   Fit, connect and focus the camera as described in the [camera setup](docs/imaging-camera.md).
 6. **Light platform.** Last, slide the `imager_light_platform` in under the dock from the front (or a side), lifted just over the `3 mm` fence, and lower it into the fence (it is held by gravity; the dock blocks a vertical drop)
    and set the flat backlight on its rim, cable out through the rear notch.
 
