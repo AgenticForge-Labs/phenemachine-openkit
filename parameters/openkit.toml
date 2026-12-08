@@ -197,8 +197,9 @@ pin_radius_position = 7.0
 pin_diameter = 2.5
 pin_depth = 4.0
 
-[imager]                      # Printable SO-ARM101 USB camera bracket that stacks on the imaging dock
-camera_height_above_datum = 165.0
+[imager]
+camera_height_above_datum = 182.0 # gantry boom underside above the carrier datum
+# Legacy stack-on mount dimensions used by cad.candidate.parts.
 board_outer_size = 38.0      # standard 38x38 / 32x32 mm UVC USB board camera used with SO-ARM101 / LeRobot
 hole_spacing_outer = 34.0    # M2.5 mounting holes for 38x38 mm board camera
 hole_spacing_inner = 28.0    # M2.5 mounting holes for 32x32 mm board camera
@@ -211,6 +212,17 @@ backlight_size = 98.0          # rectangular backlight the tray centres under th
 backlight_thickness = 8.0
 backlight_below_datum = 22.0   # light top sits this far below the carrier datum
 dock_height_above_floor = 177.5 # 5 foot base + 40.5 rail below + 6 tine + 4 x 31.5: imaging dock datum above the floor top
+
+[imager.camera]                 # Arducam B0459-1, optical axis at x = y = 0
+board_size = 34.0
+board_pocket_clearance = 0.8     # total side-to-side allowance
+board_seat_depth = 3.0         # from the gantry roof to the lens-side PCB face
+hole_pitch = [28.0, 28.0]      # four corner mounting holes, x/y
+screw_diameter = 1.6           # M1.6 through bolts
+screw_clearance = 0.8          # diametral allowance for print and hole-pattern tolerances
+lens_clearance_diameter = 26.0 # clears lens barrel, holder and its two fixing ears
+lens_projection = 23.0         # approximate distance from PCB face to lens front, scaled from drawing
+cable_exit_width = 14.0        # front relief at -Y, USB-C plug enters from above
 
 [printed_rail]
 shelves = 2

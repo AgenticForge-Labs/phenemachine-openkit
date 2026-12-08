@@ -15,10 +15,10 @@ generic "light under the dish, camera above the dish" stand:
                      the dock (lifted over the 3 mm fence); the dock blocks a
                      vertical drop.
 * camera_gantry    - sleeve over the spine top bolted to the two front T-nuts, a
-                     boom reaching over the dish and the existing board-camera head
-                     (optical centre (0, 0, 165)). Prints upside down.
+                     boom reaching over the dish and the Arducam B0459-1 cradle.
+                     Prints upside down.
 
-The light panel and the camera are kept generic on purpose. Covers and light
+The light panel is generic. Covers and light
 shielding are out of scope for now; the base front plate and the gantry sleeve
 leave room for a future clip-on shroud.
 
@@ -65,7 +65,7 @@ def _dz(p, dock_z):
 
 
 def spine_top_z(p):
-    """Spine top: the camera arm underside is 3 mm above it (the roof of the sleeve)."""
+    """Spine top: 3 mm below the gantry roof."""
     im = p['imager']
     return im['camera_height_above_datum'] + im['arm_thickness_z'] - CAMERA_ARM_SKIN
 
@@ -172,31 +172,33 @@ def backlight_block(p):
 # ------------------------------------------------------------ camera gantry
 
 def _camera_head_blank(p):
-    """Camera cradle head centred at (0, 0), copied from parts.imager_camera_mount."""
+    """Full head before cutting the top-loading cradle."""
     im = p['imager']
-    z_cam, arm_t = im['camera_height_above_datum'], im['arm_thickness_z']
-    head_sz = im['board_outer_size'] + 8.0
-    return P.rbox(head_sz, head_sz, z_cam - 4.0, z_cam + arm_t, 4.0, (0, 0))
+    z_arm = im['camera_height_above_datum']
+    size = im['camera']['board_size'] + 8.0
+    return P.rbox(size, size, z_arm, z_arm + im['arm_thickness_z'], 4.0)
 
 
 def _camera_head_cutters(p):
-    """PCB recess, M12 lens bore and M2.5 hole patterns for the 32/38 mm board cameras."""
+    """Board seat, four through bolts, downward lens and forward cable relief."""
     im = p['imager']
-    z_cam, arm_t = im['camera_height_above_datum'], im['arm_thickness_z']
-    pcb = im['board_outer_size'] + 0.6
-    cut = P.rbox(pcb, pcb, z_cam - 5.0, z_cam, 1.0, (0, 0))
-    cut = cut.union(P.cyl(im['lens_bore_diameter'], z_cam - 6.0, z_cam + arm_t + 1.0, 0, 0))
-    for spacing in (im['hole_spacing_inner'], im['hole_spacing_outer']):
-        h = spacing / 2
-        for sx in (-1, 1):
-            for sy in (-1, 1):
-                cut = cut.union(P.cyl(2.6, z_cam - 6.0, z_cam + arm_t + 1.0, sx * h, sy * h))
+    cam = im['camera']
+    z_arm = im['camera_height_above_datum']
+    z_roof = z_arm + im['arm_thickness_z']
+    z_seat = z_roof - cam['board_seat_depth']
+    pcb = cam['board_size'] + cam['board_pocket_clearance']
+    cut = P.rbox(pcb, pcb, z_seat, z_roof + 1.0, 1.5)
+    cut = cut.union(P.cyl(cam['lens_clearance_diameter'], z_arm - 1.0, z_roof + 1.0))
+    # The rear-facing USB-C receptacle sits above the cradle, toward its free end.
+    # The notch leaves the front edge open beside that end of the PCB.
+    cut = cut.union(P.rbox(cam['cable_exit_width'], 8.0, z_seat, z_roof + 1.0,
+                           center=(0, -pcb / 2 - 2.0)))
+    hx, hy = (pitch / 2 for pitch in cam['hole_pitch'])
+    bore = cam['screw_diameter'] + cam['screw_clearance']
+    for x in (-hx, hx):
+        for y in (-hy, hy):
+            cut = cut.union(P.cyl(bore, z_arm - 1.0, z_roof + 1.0, x, y))
     return cut
-
-
-def _camera_head(p):
-    """Head with its cuts (private; the parts version is left untouched)."""
-    return P.solid(_camera_head_blank(p).cut(_camera_head_cutters(p)).clean())
 
 
 def camera_gantry(p):
@@ -205,8 +207,8 @@ def camera_gantry(p):
     The sleeve wraps the spine top with 0.3 mm clearance (4 sided pocket 40.6 x 20.6)
     and a 3 mm roof. Two recessed M5 bolts through the 7.5 mm front wall clamp it to
     T-nuts in the spine front slots. The 36 mm boom reaches over the dish; an 8 mm
-    thick 45 degree gusset braces it to the front wall. The optical centre is
-    (0, 0, camera_height_above_datum).
+    thick 45 degree gusset braces it to the front wall. The camera is centred
+    at (0, 0) and looks down through the head.
     """
     im, r = p['imager'], p['rail']
     z_cam, arm_t = im['camera_height_above_datum'], im['arm_thickness_z']
@@ -231,7 +233,7 @@ def camera_gantry(p):
     body = sleeve.union(boom).union(gusset).union(_camera_head_blank(p))
     body = body.cut(_camera_head_cutters(p))
     if p['dock'].get('t_nut_bolt_diameter', 0.0) > 0:
-        body = R._cut_front_tnut_bores(body, p, y_out0, face, 152.0)
+        body = R._cut_front_tnut_bores(body, p, y_out0, face, z_roof - 23.0)
     return P.solid(body.clean())
 
 
